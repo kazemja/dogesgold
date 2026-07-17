@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doge's Gold MiniApp</title>
+    <!-- اتصال به کتابخانه بومی مینی‌اپ تلگرام -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111111;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding-top: 30px;
+        }
+        h2 { color: #d4af37; font-size: 24px; margin-bottom: 5px; }
+        p { color: #aaaaaa; font-size: 14px; }
+        .btn {
+            background: linear-gradient(45deg, #d4af37, #f9d976);
+            color: #000000;
+            border: none;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>👑 پورتال Doge's Gold 👑</h2>
+        <p>به سیستم رسمی و بومی مدیریت کوین در تلگرام خوش آمدید.</p>
+        
+        <button class="btn" onclick="checkPrice()">💰 قیمت لحظه‌ای Doge's Gold</button>
+        <button class="btn" onclick="registerAirdrop()">📝 ثبت‌نام و رزرو کوین</button>
+        <button class="btn" onclick="buyCoin()">🛒 خرید مستقیم در Pump.fun</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // تمام‌صفحه کردن مینی‌اپ در موبایل کاربر
+
+        function checkPrice() {
+            tg.showPopup({
+                title: '📈 قیمت لحظه‌ای',
+                message: 'قیمت فعلی: 0.000045 SOL \n وضعیت: باندینگ کرو در حال تکمیل است!',
+                buttons: [{type: 'ok', text: 'تایید'}]
+            });
+        }
+
+        function registerAirdrop() {
+            const user = tg.initDataUnsafe.user;
+            if (user) {
+                tg.showPopup({
+                    title: '✅ ثبت‌نام موفقیت‌آمیز',
+                    message: `کاربر ${user.first_name}، مشخصات تلگرام شما ثبت شد. به زودی در لیست سفید قرار خواهید گرفت.`,
+                    buttons: [{type: 'ok', text: 'عالیه'}]
+                });
+            } else {
+                alert("خطا در ارتباط با تلگرام.");
+            }
+        }
+
+        function buyCoin() {
+            // به جای این لینک، بعد از لانچ کوین، لینک واقعی صفحه پامپ‌فان خود را بگذارید
+            tg.openLink("https://pump.fun"); 
+        }
+    </script>
+</body>
+</html>
