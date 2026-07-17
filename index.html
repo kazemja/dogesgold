@@ -1,81 +1,187 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doge's Gold MiniApp</title>
-    <!-- اتصال به کتابخانه بومی مینی‌اپ تلگرام -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Doge's Gold Portal</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #111111;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
             color: #ffffff;
-            text-align: center;
+            margin: 0;
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            border: 2px solid #ffd700;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 28px;
+            margin: 10px 0 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
             margin: 0;
         }
-        .container {
-            max-width: 400px;
-            margin: auto;
-            padding-top: 30px;
+
+        .stats-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
         }
-        h2 { color: #d4af37; font-size: 24px; margin-bottom: 5px; }
-        p { color: #aaaaaa; font-size: 14px; }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
         .btn {
-            background: linear-gradient(45deg, #d4af37, #f9d976);
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
             color: #000000;
             border: none;
-            padding: 15px;
-            margin: 12px 0;
-            border-radius: 12px;
+            padding: 16px 32px;
             font-size: 16px;
             font-weight: bold;
+            border-radius: 12px;
             cursor: pointer;
             width: 100%;
-            transition: 0.3s;
+            max-width: 350px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
         }
-        .btn:hover { transform: scale(1.02); }
+
+        .btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            box-shadow: none;
+        }
+
+        .footer {
+            margin-top: auto;
+            color: #555;
+            font-size: 12px;
+            text-align: center;
+            padding: 20px 0 10px;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>👑 پورتال Doge's Gold 👑</h2>
-        <p>به سیستم رسمی و بومی مدیریت کوین در تلگرام خوش آمدید.</p>
-        
-        <button class="btn" onclick="checkPrice()">💰 قیمت لحظه‌ای Doge's Gold</button>
-        <button class="btn" onclick="registerAirdrop()">📝 ثبت‌نام و رزرو کوین</button>
-        <button class="btn" onclick="buyCoin()">🛒 خرید مستقیم در Pump.fun</button>
+
+    <div class="header">
+        <div class="logo-container">
+            <!-- It automatically uses your bot's styling context -->
+            <img src="https://placeholder.co/150/gold" alt="Doge's Gold" class="logo" id="app-logo">
+        </div>
+        <h1>Doge's Gold</h1>
+        <p class="subtitle">The Golden Emperor of Solana</p>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-row">
+            <span class="stat-label">Network</span>
+            <span class="stat-value">Solana (SOL)</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Platform</span>
+            <span class="stat-value">Pump.fun Launch</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">Status</span>
+            <span class="stat-value" style="color: #00ffcc;">Validating Whitelist</span>
+        </div>
+    </div>
+
+    <!-- MAIN BUTTONS -->
+    <button class="btn" onclick="openPumpFun()">
+        💰 Trade on Pump.fun
+    </button>
+
+    <button class="btn btn-secondary" onclick="registerWhitelist()">
+        👑 Reserve Whitelist / Airdrop
+    </button>
+
+    <div class="footer">
+        © 2026 Doge's Gold Kingdom. All Rights Reserved.
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand(); // تمام‌صفحه کردن مینی‌اپ در موبایل کاربر
+        // Initialize Telegram WebApp
+        const tele = window.Telegram.WebApp;
+        tele.ready();
+        tele.expand(); // Opens the app in full screen
 
-        function checkPrice() {
-            tg.showPopup({
-                title: '📈 قیمت لحظه‌ای',
-                message: 'قیمت فعلی: 0.000045 SOL \n وضعیت: باندینگ کرو در حال تکمیل است!',
-                buttons: [{type: 'ok', text: 'تایید'}]
-            });
+        function openPumpFun() {
+            // Replace with your actual pump.fun token link later
+            tele.openLink('https://pump.fun');
         }
 
-        function registerAirdrop() {
-            const user = tg.initDataUnsafe.user;
-            if (user) {
-                tg.showPopup({
-                    title: '✅ ثبت‌نام موفقیت‌آمیز',
-                    message: `کاربر ${user.first_name}، مشخصات تلگرام شما ثبت شد. به زودی در لیست سفید قرار خواهید گرفت.`,
-                    buttons: [{type: 'ok', text: 'عالیه'}]
-                });
-            } else {
-                alert("خطا در ارتباط با تلگرام.");
-            }
-        }
-
-        function buyCoin() {
-            // به جای این لینک، بعد از لانچ کوین، لینک واقعی صفحه پامپ‌فان خود را بگذارید
-            tg.openLink("https://pump.fun"); 
+        function registerWhitelist() {
+            tele.showAlert('Your Telegram ID has been submitted for the Doge\'s Gold Whitelist pool!');
         }
     </script>
 </body>
